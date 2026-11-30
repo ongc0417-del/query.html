@@ -2,40 +2,179 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>查地址</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-body{font-family:-apple-system,sans-serif;background:#f5f5f5;margin:0;padding:16px}
-.card{background:#fff;border-radius:12px;padding:20px}
-.input{width:100%;padding:12px;border:1px solid #eee;border-radius:10px;margin:8px 0;box-sizing:border-box}
-.btn{width:100%;padding:14px;background:#e6a23c;color:#fff;border:none;border-radius:25px;font-size:16px}
-#result{margin-top:16px;font-size:14px;line-height:1.6}
+  :root{
+    --bg:#f3f4f7;
+    --card:#ffffff;
+    --fg:#1f2329;
+    --muted:#8a9099;
+    --line:#eef0f3;
+    --amber:#f0a020;
+    --amber-strong:#e8890c;
+    --amber-soft:rgba(240,160,32,.14);
+    --radius-lg:22px;
+    --radius-md:14px;
+    --shadow:0 12px 32px rgba(31,35,41,.09);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;
+    padding:22px 16px 40px;
+    min-height:100vh;
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(120% 55% at 50% 0%, #fff4e0 0%, rgba(255,244,224,0) 62%),
+      var(--bg);
+  }
+  .wrap{max-width:440px;margin:0 auto}
+
+  /* Header */
+  .header{text-align:center;margin:6px 0 22px}
+  .logo{
+    width:58px;height:58px;border-radius:19px;margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:27px;font-weight:700;color:#fff;line-height:1;
+    background:linear-gradient(135deg,#f8c85a,#e8890c);
+    box-shadow:0 12px 24px rgba(232,137,12,.32);
+  }
+  .title{font-size:21px;font-weight:700;letter-spacing:.4px;margin:0}
+  .subtitle{font-size:12.5px;color:var(--muted);margin:7px 0 0;letter-spacing:.3px}
+
+  /* Card */
+  .card{
+    background:var(--card);border-radius:var(--radius-lg);
+    padding:20px;box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,.7);
+  }
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin:0 0 8px 4px}
+  .input{
+    width:100%;padding:14px 16px;
+    border:1.5px solid var(--line);border-radius:var(--radius-md);
+    font-size:13.5px;font-family:var(--mono);color:var(--fg);background:#fafbfc;
+    transition:border-color .18s,box-shadow .18s,background .18s;
+  }
+  .input::placeholder{color:#c3c7ce;font-family:inherit}
+  .input:focus{outline:none;border-color:var(--amber);background:#fff;box-shadow:0 0 0 4px var(--amber-soft)}
+
+  .btn{
+    position:relative;width:100%;padding:15px;margin-top:4px;
+    border:none;border-radius:999px;
+    font-size:16px;font-weight:600;letter-spacing:.5px;color:#fff;
+    background:linear-gradient(135deg,#f5b544,#e8890c);
+    box-shadow:0 10px 22px rgba(232,137,12,.3);
+    transition:transform .12s ease,box-shadow .18s ease,opacity .18s ease;
+    cursor:pointer;
+  }
+  .btn:active{transform:translateY(1px) scale(.99);box-shadow:0 6px 14px rgba(232,137,12,.26)}
+  .btn:disabled{opacity:.85;cursor:default;transform:none}
+  .btn .spin{
+    display:none;width:17px;height:17px;margin-right:9px;vertical-align:-3px;
+    border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;
+    animation:spin .7s linear infinite;
+  }
+  .btn.loading .spin{display:inline-block}
+  .btn.loading .txt{opacity:.95}
+
+  /* Result */
+  .result{display:none}
+  .result.show{display:block;animation:rise .3s cubic-bezier(.22,.61,.36,1) both}
+  .result-card{
+    margin-top:18px;background:var(--card);
+    border-radius:var(--radius-lg);padding:6px 18px;
+    box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.7);
+  }
+  .row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+       padding:15px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .k{font-size:13px;color:var(--muted);flex:0 0 auto;line-height:1.5}
+  .row .v{font-size:15px;font-weight:600;font-family:var(--mono);
+          text-align:right;word-break:break-all;line-height:1.5}
+  .row.hl .v{color:var(--amber-strong)}
+  .row.hl .k::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;
+          border-radius:50%;background:var(--amber);vertical-align:middle}
+  .error{
+    margin-top:18px;padding:16px;border-radius:var(--radius-md);
+    background:#fff5f5;color:#e54d42;font-size:13.5px;text-align:center;
+    border:1px solid #ffe1de;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="card">
-  <h3 style="text-align:center;">查地址</h3>
-  <input id="addr" class="input" placeholder="输入 TRC20 地址">
-  <button class="btn" onclick="query()">查询</button>
-  <div id="result"></div>
+<div class="wrap">
+  <div class="header">
+    <div class="logo">₮</div>
+    <h1 class="title">查地址</h1>
+    <p class="subtitle">TRC20 资产查询</p>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label for="addr">TRC20 地址</label>
+      <input id="addr" class="input" placeholder="输入 TRC20 地址" autocomplete="off" spellcheck="false">
+    </div>
+    <button id="btn" class="btn" onclick="query()">
+      <span class="spin"></span><span class="txt">查询</span>
+    </button>
+  </div>
+
+  <div id="result" class="result"></div>
 </div>
+
 <script>
-const tg = window.Telegram.WebApp; tg.ready(); tg.expand();
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+
+function fmt(n){
+  const num = Number(n) || 0;
+  return num.toLocaleString('en-US', { maximumFractionDigits: 6 });
+}
+
+function row(k, v, highlight){
+  return `<div class="row${highlight ? ' hl' : ''}"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+}
+
 async function query(){
-  const addr = document.getElementById('addr').value.trim();
-  if(!addr) return;
-  document.getElementById('result').innerHTML = '查询中...';
+  const input = document.getElementById('addr');
+  const btn = document.getElementById('btn');
+  const result = document.getElementById('result');
+  const addr = input.value.trim();
+
+  if (!addr) { input.focus(); return; }
+
+  btn.disabled = true;
+  btn.classList.add('loading');
+  result.className = 'result';
+  result.innerHTML = '';
+
   try{
     const res = await fetch(`https://apilist.tronscanapi.com/api/accountv2?address=${addr}`);
     const data = await res.json();
-    let html = `<p>地址：${addr}</p>`;
-    html += `<p>TRX：${(data.balance||0)/1e6}</p>`;
-    const usdt = (data.trc20token_balances||[]).find(t=>t.tokenAbbr==='USDT');
-    html += `<p>USDT：${usdt ? usdt.balance/1e6 : 0}</p>`;
-    document.getElementById('result').innerHTML = html;
+
+    const trx = (data.balance || 0) / 1e6;
+    const usdt = (data.trc20token_balances || []).find(t => t.tokenAbbr === 'USDT');
+    const usdtVal = usdt ? usdt.balance / 1e6 : 0;
+
+    result.innerHTML =
+      '<div class="result-card">' +
+        row('地址', addr) +
+        row('TRX', fmt(trx)) +
+        row('USDT', fmt(usdtVal), true) +
+      '</div>';
+    result.className = 'result show';
   }catch(e){
-    document.getElementById('result').innerHTML = '查询失败';
+    result.innerHTML = '<div class="error">查询失败，请稍后重试</div>';
+    result.className = 'result show';
+  }finally{
+    btn.disabled = false;
+    btn.classList.remove('loading');
   }
 }
 </script>
