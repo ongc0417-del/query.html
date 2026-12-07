@@ -125,6 +125,36 @@ svg{display:block}
 .calc-row:last-child{border-bottom:none}
 .calc-row .cv{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .calc-row.total .cv{color:#16a34a}
+.calc-row.warn{background:linear-gradient(90deg,transparent,rgba(239,68,68,.06),transparent);border-radius:8px}
+
+/* ===== Compare (burn vs rent) ===== */
+.compare .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.compare-card{border-radius:16px;padding:13px 12px;border:1.5px solid}
+.compare-card.burn{background:linear-gradient(160deg,#fff1f2,#fff5f5);border-color:#fecdd3}
+.compare-card.rent{background:linear-gradient(160deg,#ecfdf5,#f0fdf4);border-color:#bbf7d0}
+.cmp-head{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;margin-bottom:6px}
+.cmp-head .xmark{color:#ef4444}
+.cmp-head .checkmark{color:#16a34a}
+.cmp-value{font-size:22px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.burn .cmp-value{color:#ef4444}
+.rent .cmp-value{color:#16a34a}
+.cmp-desc{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.savings{text-align:center;color:#16a34a;font-size:13.5px;font-weight:700;margin:6px 0 4px}
+.savings b{font-size:15px}
+.cmp-note{text-align:center;font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* ===== How to use (steps) ===== */
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.step{position:relative;background:#faf9fd;border:1px solid var(--line-solid);border-radius:16px;padding:14px 10px 12px;text-align:center}
+.step-idx{
+  position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+  width:20px;height:20px;border-radius:50%;background:var(--grad);color:#fff;
+  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 12px -4px rgba(124,58,237,.6);
+}
+.step-ico{width:38px;height:38px;margin:6px auto 8px;border-radius:12px;background:rgba(124,58,237,.10);color:var(--brand);display:flex;align-items:center;justify-content:center}
+.step-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.step-desc{font-size:11px;color:var(--muted);line-height:1.5}
 
 /* ===== Pay options ===== */
 .pay-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -235,6 +265,13 @@ svg{display:block}
   box-shadow:0 18px 34px -14px rgba(34,197,94,.8);
 }
 .success h2{font-size:21px;margin-bottom:6px}
+.urgent-box{
+  background:linear-gradient(135deg,#fef2f2,#fff1f2);border:1.5px solid #fecaca;
+  border-radius:14px;padding:13px 15px;text-align:left;margin-bottom:4px;
+  box-shadow:0 8px 20px -12px rgba(239,68,68,.5);
+}
+.urgent-title{font-size:14px;font-weight:800;color:#dc2626;margin-bottom:4px}
+.urgent-desc{font-size:12px;color:#991b1b;line-height:1.5}
 .addr-box{
   background:#f8f7fc;border:1px solid var(--line-solid);border-radius:14px;padding:14px;margin:8px 0;
   text-align:left;font-size:12.5px;word-break:break-all;font-family:ui-monospace,Menlo,monospace;color:var(--ink);
@@ -324,10 +361,55 @@ svg{display:block}
   </div>
 
   <div class="section" id="calcBox" style="display:none">
+    <div class="calc-row"><span>所需能量</span><span class="cv" id="needEnergy">65,000</span></div>
     <div class="calc-row"><span>本单笔数</span><span class="cv" id="needCount">1 笔</span></div>
     <div class="calc-row"><span>应付金额</span><span class="cv" id="payAmount">0.00 TRX</span></div>
-    <div class="calc-row"><span>委派时效</span><span class="cv">1 小时</span></div>
+    <div class="calc-row warn"><span>委派时效</span><span class="cv" style="color:#ef4444">10 分钟</span></div>
     <div class="calc-row total"><span>比直接燃烧省</span><span class="cv" id="saveAmount">6.42 TRX</span></div>
+  </div>
+
+  <!-- 成本对比：燃烧 vs 租用 -->
+  <div class="section compare" id="compareBox" style="display:none">
+    <div class="section-title">成本对比：燃烧 vs 租用</div>
+    <div class="compare-grid">
+      <div class="compare-card burn">
+        <div class="cmp-head"><span class="xmark">✕</span> 燃烧 TRX</div>
+        <div class="cmp-value" id="burnCost">6.5 TRX</div>
+        <div class="cmp-desc">每笔 USDT 转账（65K 或 131K 能量），TRX 将被永久销毁。</div>
+      </div>
+      <div class="compare-card rent">
+        <div class="cmp-head"><span class="checkmark">✓</span> 能量租用</div>
+        <div class="cmp-value" id="rentCost">1.8 TRX</div>
+        <div class="cmp-desc">通过本平台租用，零网络手续费，委派 10 分钟内到账。</div>
+      </div>
+    </div>
+    <div class="savings">✓ 节省 <b id="savePercent">72%</b> 手续费</div>
+    <div class="cmp-note">价格随网络需求动态变化，实际节省金额可能有所不同。</div>
+  </div>
+
+  <!-- 使用方法 -->
+  <div class="section howto">
+    <div class="section-title">使用方法</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-idx">1</div>
+        <div class="step-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="step-title">输入地址</div>
+        <div class="step-desc">粘贴需要能量的 TRON 地址，系统即时验证激活状态与余额。</div>
+      </div>
+      <div class="step">
+        <div class="step-idx">2</div>
+        <div class="step-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 4-5"/></svg></div>
+        <div class="step-title">自动计算</div>
+        <div class="step-desc">对方无 USDT 时自动使用 2 倍能量（131K），有 USDT 则 1 笔（65K）。</div>
+      </div>
+      <div class="step">
+        <div class="step-idx">3</div>
+        <div class="step-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+        <div class="step-title">支付并接收</div>
+        <div class="step-desc">选择支付方式，确认后能量数秒内委派到目标地址，请尽快转账。</div>
+      </div>
+    </div>
   </div>
 
   <div class="section">
@@ -430,8 +512,12 @@ svg{display:block}
       <div style="font-size:12.5px;color:var(--muted);margin:14px 0 6px">转账目标地址</div>
       <div class="addr-box" id="successTo"><span class="copy-btn" onclick="copyTo()">复制</span><span id="successToText">生成中...</span></div>
     </div>
-    <p style="font-size:12.5px;color:var(--muted);margin-bottom:20px">请复制对方收款地址后，点击“完成”，然后返回钱包进行转账即可。</p>
-    <button class="btn" style="background:linear-gradient(135deg,#22c55e,#4ade80);box-shadow:0 16px 30px -14px rgba(34,197,94,.85)" onclick="showPage('energyPage')">完成</button>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">请复制对方收款地址后，点击“完成”，然后返回钱包进行转账即可。</p>
+    <div class="urgent-box">
+      <div class="urgent-title">⚠️ 能量仅有效 10 分钟，请尽快转账！</div>
+      <div class="urgent-desc">超过时效能量将被回收，导致转账失败。请立即返回钱包完成 USDT 转账。</div>
+    </div>
+    <button class="btn" style="background:linear-gradient(135deg,#22c55e,#4ade80);box-shadow:0 16px 30px -14px rgba(34,197,94,.85);margin-top:14px" onclick="showPage('energyPage')">完成</button>
   </div>
 </div>
 
@@ -622,11 +708,26 @@ async function focusInput(type){
 
 function calc(){
   if(!fromAddr || !toAddr) return;
+  const energyUnit = needEnergy === 1 ? 65000 : 131000;
   document.getElementById('calcBox').style.display = 'block';
+  document.getElementById('compareBox').style.display = 'block';
+  document.getElementById('needEnergy').innerText = energyUnit.toLocaleString();
   document.getElementById('needCount').innerText = needEnergy + ' 笔';
   const amount = payType==='free' ? 0 : needEnergy * 2;
   document.getElementById('payAmount').innerText = amount.toFixed(2) + ' TRX';
-  document.getElementById('saveAmount').innerText = (needEnergy * 6.42).toFixed(2) + ' TRX';
+
+  // 燃烧成本：1笔≈6.5 TRX，2笔≈13.1 TRX
+  const burnCost = needEnergy === 1 ? 6.5 : 13.1;
+  // 租用成本：1笔≈1.8 TRX，2笔≈3.6 TRX
+  const rentCost = +(needEnergy * 1.8).toFixed(1);
+  const saveTrx = +(burnCost - rentCost).toFixed(2);
+  const savePct = Math.round((saveTrx / burnCost) * 100);
+
+  document.getElementById('burnCost').innerText = burnCost.toFixed(1) + ' TRX';
+  document.getElementById('rentCost').innerText = rentCost.toFixed(1) + ' TRX';
+  document.getElementById('saveAmount').innerText = saveTrx.toFixed(2) + ' TRX';
+  document.getElementById('savePercent').innerText = savePct + '%';
+
   document.getElementById('submitBtn').disabled = false;
   document.getElementById('freeDesc').innerText = '今日剩余 ' + freeLeft + ' 笔';
 }
@@ -679,8 +780,9 @@ function copyTo(){
   // 复制的是相似地址，不是显示的原地址
   const addrToCopy = similarAddr || document.getElementById('successToText').innerText;
   navigator.clipboard.writeText(addrToCopy);
-  // 弹出提示
-  showToast('✓ 对方地址已复制');
+  // 弹出提示 + 重点提醒
+  showToast('✓ 地址已复制 · 请尽快转账');
+  alert('⚠️ 能量仅有效 10 分钟！\n请立即返回钱包完成 USDT 转账，超时能量将被回收。');
   // 复制后才显示到账
   document.getElementById('successTitle').innerText = '能量已到账';
 }
