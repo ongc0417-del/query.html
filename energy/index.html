@@ -188,6 +188,39 @@ svg{display:block}
 .menu-item .mv{color:var(--muted);font-size:13.5px}
 .menu-arrow{color:#c8c2d8;display:flex;align-items:center}
 
+/* ===== User / Avatar ===== */
+.avatar{
+  width:48px;height:48px;border-radius:50%;flex:0 0 auto;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--grad);color:#fff;font-weight:800;font-size:19px;
+  border:2px solid #fff;box-shadow:0 10px 22px -10px rgba(124,58,237,.75);
+}
+.avatar img{width:100%;height:100%;border-radius:inherit;object-fit:cover;display:block}
+.avatar-sm{width:36px;height:36px;font-size:14px}
+.avatar-lg{width:62px;height:62px;font-size:24px;border-color:rgba(255,255,255,.65);box-shadow:0 12px 24px -10px rgba(0,0,0,.4)}
+.avatar:empty::before{content:"";width:2px;height:2px;border-radius:50%;background:transparent}
+.appbar-user{cursor:pointer;transition:transform .15s}
+.appbar-user:active{transform:scale(.93)}
+.user-hero{
+  display:flex;align-items:center;gap:13px;margin:16px 16px 0;padding:15px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  animation:fade .3s ease;
+}
+.user-hero .u-info{min-width:0;flex:1}
+.user-hero .u-name{font-size:15.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-hero .u-sub{font-size:12.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-card{
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;
+  margin:16px;padding:22px 20px;border-radius:22px;color:#fff;
+  background:linear-gradient(135deg,#6d28d9,#7c3aed 48%,#a855f7);
+  box-shadow:0 22px 40px -18px rgba(109,40,217,.85);
+}
+.profile-card:before{content:"";position:absolute;inset:0;background:radial-gradient(180px 110px at 92% -6%,rgba(255,255,255,.32),transparent 70%);pointer-events:none}
+.profile-card .u-info{position:relative;min-width:0;flex:1}
+.profile-card .u-name{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-card .u-sub{font-size:12.5px;opacity:.92;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-card .u-id{margin-top:8px;font-size:11.5px;opacity:.85;font-variant-numeric:tabular-nums}
+
 /* ===== Success ===== */
 .success{text-align:center;padding:40px 20px}
 .success-icon{
@@ -219,7 +252,7 @@ svg{display:block}
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
   </button>
   <span class="appbar-title" id="pageTitle">能量领取</span>
-  <span class="appbar-spacer"></span>
+  <div class="avatar avatar-sm appbar-user" id="appbarAvatar" onclick="showPage('userPage')">U</div>
 </div>
 
 <div class="modal" id="tutorial">
@@ -237,6 +270,13 @@ svg{display:block}
 </div>
 
 <div class="page active" id="energyPage">
+  <div class="user-hero">
+    <div class="avatar" id="homeAvatar">U</div>
+    <div class="u-info">
+      <div class="u-name" id="homeGreeting">你好</div>
+      <div class="u-sub" id="homeUsername">欢迎使用能量宝</div>
+    </div>
+  </div>
   <div class="banner">
     <span class="banner-text">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
@@ -323,12 +363,17 @@ svg{display:block}
 </div>
 
 <div class="page" id="userPage">
+  <div class="profile-card">
+    <div class="avatar avatar-lg" id="profileAvatar">U</div>
+    <div class="u-info">
+      <div class="u-name" id="profileName">Telegram 用户</div>
+      <div class="u-sub" id="profileUsername">未获取到账号信息</div>
+      <div class="u-id">用户 ID：<span id="userIdDisplay">-</span></div>
+    </div>
+  </div>
   <div class="menu-list">
     <div class="menu-item" onclick="showPage('ordersPage')">
       <span>订单记录</span><span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
-    </div>
-    <div class="menu-item">
-      <span>用户 ID</span><span class="mv" id="userIdDisplay">-</span>
     </div>
     <div class="menu-item" onclick="alert('用户须知\n\n1. 每日免费能量仅限已激活且有USDT的地址\n2. 未激活或无USDT地址需使用余额支付\n3. 余额充值后立即到账')">
       <span>用户须知</span><span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
@@ -797,9 +842,42 @@ async function checkBothAddrs(){
   }
 }
 
-if(tg.initDataUnsafe && tg.initDataUnsafe.user){
-  document.getElementById('userIdDisplay').innerText = tg.initDataUnsafe.user.id;
-}
+// ===== Telegram 用户信息（用户名 + 头像）=====
+// WebAppUser 现已对全部小程序开放 photo_url，无需 bot token。
+(function applyTelegramUser(){
+  const u = (tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+  const first = u && u.first_name ? u.first_name : '';
+  const last  = u && u.last_name  ? u.last_name  : '';
+  const fullName = (first + (last ? ' ' + last : '')).trim();
+  const username = u && u.username ? '@' + u.username : '';
+  const photo = u && u.photo_url ? u.photo_url : '';
+  const initial = (first || username || 'U').charAt(0).toUpperCase();
+
+  // 填充所有头像：有 photo_url 用图片，否则用首字母渐变头像
+  ['appbarAvatar','homeAvatar','profileAvatar'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(photo){
+      el.innerHTML = '<img alt="" src="' + photo + '" onerror="this.parentNode.textContent=\'' + initial + '\'">';
+    }else{
+      el.textContent = initial;
+    }
+  });
+
+  // 首页欢迎卡
+  const greet = document.getElementById('homeGreeting');
+  if(greet) greet.textContent = fullName ? ('你好，' + first) : '你好';
+  const hu = document.getElementById('homeUsername');
+  if(hu) hu.textContent = username || '欢迎使用能量宝';
+
+  // 个人中心资料卡
+  const pn = document.getElementById('profileName');
+  if(pn) pn.textContent = fullName || 'Telegram 用户';
+  const pu = document.getElementById('profileUsername');
+  if(pu) pu.textContent = username || '未设置用户名';
+
+  document.getElementById('userIdDisplay').innerText = u ? u.id : '-';
+})();
 </script>
 </body>
 </html>
