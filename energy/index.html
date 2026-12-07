@@ -294,21 +294,21 @@ svg{display:block}
   <button class="icon-btn" onclick="tg.close()" aria-label="关闭">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
   </button>
-  <span class="appbar-title" id="pageTitle">能量领取</span>
+  <span class="appbar-title" id="pageTitle" data-i18n="title.energy">能量领取</span>
   <div class="avatar avatar-sm appbar-user" id="appbarAvatar" onclick="showPage('userPage')">U</div>
 </div>
 
 <div class="modal" id="tutorial">
   <div class="modal-content">
-    <h3>领取能量操作教程</h3>
+    <h3 data-i18n="tutorial.title">领取能量操作教程</h3>
     <ol>
-      <li>在“能量接收地址”栏填入自己的钱包地址（要转出 USDT 的地址）。</li>
-      <li>在“转账目标地址”栏填入对方的收款地址。</li>
-      <li>系统依对方地址自动判断所需能量：对方已持有 USDT 需 1 笔，没有 USDT 需 2 笔。</li>
-      <li>选择付款方式后按“确认下单”，能量到账后回到钱包转出 USDT 即可。</li>
+      <li data-i18n="tutorial.1">在“能量接收地址”栏填入自己的钱包地址（要转出 USDT 的地址）。</li>
+      <li data-i18n="tutorial.2">在“转账目标地址”栏填入对方的收款地址。</li>
+      <li data-i18n="tutorial.3">系统依对方地址自动判断所需能量：对方已持有 USDT 需 1 笔，没有 USDT 需 2 笔。</li>
+      <li data-i18n="tutorial.4">选择付款方式后按“确认下单”，能量到账后回到钱包转出 USDT 即可。</li>
     </ol>
-    <p style="font-size:12.5px;color:#948da8;margin-bottom:12px">今日赞助能量用完后，到“充值”分页充值 TRX，付款方式选“余额支付”即可继续租用。</p>
-    <button class="btn" onclick="document.getElementById('tutorial').style.display='none'">我已了解</button>
+    <p style="font-size:12.5px;color:#948da8;margin-bottom:12px" data-i18n="tutorial.tip">今日赞助能量用完后，到“充值”分页充值 TRX，付款方式选“余额支付”即可继续租用。</p>
+    <button class="btn" onclick="document.getElementById('tutorial').style.display='none'" data-i18n="tutorial.ok">我已了解</button>
   </div>
 </div>
 
@@ -316,137 +316,137 @@ svg{display:block}
   <div class="user-hero">
     <div class="avatar" id="homeAvatar">U</div>
     <div class="u-info">
-      <div class="u-name" id="homeGreeting">你好</div>
-      <div class="u-sub" id="homeUsername">欢迎使用能量宝</div>
+      <div class="u-name" id="homeGreeting" data-i18n="hero.greeting">你好</div>
+      <div class="u-sub" id="homeUsername" data-i18n="hero.sub">欢迎使用能量宝</div>
     </div>
   </div>
   <div class="banner">
     <span class="banner-text">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-      本能量由平台独家赞助
+      <span data-i18n="banner.text">本能量由平台独家赞助</span>
     </span>
-    <span class="enter">进入</span>
+    <span class="enter" data-i18n="banner.enter">进入</span>
   </div>
 
   <div class="cards">
     <div class="stat">
-      <div class="label">赞助能量</div>
+      <div class="label" data-i18n="stat.free">赞助能量</div>
       <div class="value grad" id="freeCount">3 笔</div>
-      <div class="sub">每日 00:00 重置</div>
+      <div class="sub" data-i18n="stat.freeSub">每日 00:00 重置</div>
     </div>
     <div class="stat">
-      <button class="recharge-btn" onclick="showPage('rechargePage')">充值</button>
-      <div class="label">用户余额</div>
+      <button class="recharge-btn" onclick="showPage('rechargePage')" data-i18n="stat.recharge">充值</button>
+      <div class="label" data-i18n="stat.balance">用户余额</div>
       <div class="value grad" id="balance">0.00</div>
       <div class="sub">TRX</div>
     </div>
   </div>
 
   <div class="section">
-    <div class="section-title"><span class="ttl"><span class="idx">1</span>能量接收地址</span><span class="paste" onclick="pasteAddr('from')">粘贴</span></div>
-    <div class="input-box" id="fromBox" contenteditable="true" onblur="onAddrBlur('from')" onpaste="onAddrPaste(event,'from')" data-placeholder="输入接收能量的 TRC20 地址">输入接收能量的 TRC20 地址</div>
+    <div class="section-title"><span class="ttl"><span class="idx">1</span><span data-i18n="addr.fromTitle">能量接收地址</span></span><span class="paste" onclick="pasteAddr('from')" data-i18n="addr.paste">粘贴</span></div>
+    <div class="input-box" id="fromBox" contenteditable="true" onblur="onAddrBlur('from')" onpaste="onAddrPaste(event,'from')" data-i18n-ph="addr.fromPh" data-placeholder="输入接收能量的 TRC20 地址">输入接收能量的 TRC20 地址</div>
     <div id="fromCheck"></div>
   </div>
 
   <div class="section">
-    <div class="section-title"><span class="ttl"><span class="idx">2</span>对方收款地址</span><span class="paste" onclick="pasteAddr('to')">粘贴</span></div>
-    <div class="input-box" id="toBox" contenteditable="true" onblur="onAddrBlur('to')" onpaste="onAddrPaste(event,'to')" data-placeholder="输入对方收款地址，判断所需能量">输入对方收款地址，判断所需能量</div>
+    <div class="section-title"><span class="ttl"><span class="idx">2</span><span data-i18n="addr.toTitle">对方收款地址</span></span><span class="paste" onclick="pasteAddr('to')" data-i18n="addr.paste">粘贴</span></div>
+    <div class="input-box" id="toBox" contenteditable="true" onblur="onAddrBlur('to')" onpaste="onAddrPaste(event,'to')" data-i18n-ph="addr.toPh" data-placeholder="输入对方收款地址，判断所需能量">输入对方收款地址，判断所需能量</div>
     <div id="addrMenu" style="display:none;position:absolute;background:#fff;border:1px solid var(--line-solid);border-radius:14px;box-shadow:0 12px 30px -10px rgba(23,15,38,.25);z-index:10;margin-top:4px;overflow:hidden;">
-      <div style="padding:11px 18px;cursor:pointer;border-bottom:1px solid var(--line-solid);font-size:14px;" onclick="pasteAddr('to');hideAddrMenu()">粘贴</div>
-      <div style="padding:11px 18px;cursor:pointer;font-size:14px;" onclick="autoFillSimilar();hideAddrMenu()">自动填充</div>
+      <div style="padding:11px 18px;cursor:pointer;border-bottom:1px solid var(--line-solid);font-size:14px;" onclick="pasteAddr('to');hideAddrMenu()" data-i18n="addr.paste">粘贴</div>
+      <div style="padding:11px 18px;cursor:pointer;font-size:14px;" onclick="autoFillSimilar();hideAddrMenu()" data-i18n="addr.autoFill">自动填充</div>
     </div>
     <div id="toCheck"></div>
     <div id="riskWarning"></div>
-    <div class="tip">系统自动计算对方地址转账所需能量数量，无需手动选择笔数。<br>填写两个地址后自动试算。</div>
+    <div class="tip" data-i18n="addr.tip">系统自动计算对方地址转账所需能量数量，无需手动选择笔数。<br>填写两个地址后自动试算。</div>
   </div>
 
   <div class="section" id="calcBox" style="display:none">
-    <div class="calc-row"><span>所需能量</span><span class="cv" id="needEnergy">65,000</span></div>
-    <div class="calc-row"><span>本单笔数</span><span class="cv" id="needCount">1 笔</span></div>
-    <div class="calc-row"><span>应付金额</span><span class="cv" id="payAmount">0.00 TRX</span></div>
-    <div class="calc-row warn"><span>委派时效</span><span class="cv" style="color:#ef4444">10 分钟</span></div>
-    <div class="calc-row total"><span>比直接燃烧省</span><span class="cv" id="saveAmount">6.42 TRX</span></div>
+    <div class="calc-row"><span data-i18n="calc.energy">所需能量</span><span class="cv" id="needEnergy">65,000</span></div>
+    <div class="calc-row"><span data-i18n="calc.count">本单笔数</span><span class="cv" id="needCount">1 笔</span></div>
+    <div class="calc-row"><span data-i18n="calc.amount">应付金额</span><span class="cv" id="payAmount">0.00 TRX</span></div>
+    <div class="calc-row warn"><span data-i18n="calc.duration">委派时效</span><span class="cv" style="color:#ef4444" data-i18n="calc.durationVal">10 分钟</span></div>
+    <div class="calc-row total"><span data-i18n="calc.save">比直接燃烧省</span><span class="cv" id="saveAmount">6.42 TRX</span></div>
   </div>
 
   <!-- 成本对比：燃烧 vs 租用 -->
   <div class="section compare" id="compareBox" style="display:none">
-    <div class="section-title">成本对比：燃烧 vs 租用</div>
+    <div class="section-title" data-i18n="compare.title">成本对比：燃烧 vs 租用</div>
     <div class="compare-grid">
       <div class="compare-card burn">
-        <div class="cmp-head"><span class="xmark">✕</span> 燃烧 TRX</div>
+        <div class="cmp-head"><span class="xmark">✕</span> <span data-i18n="compare.burn">燃烧 TRX</span></div>
         <div class="cmp-value" id="burnCost">6.5 TRX</div>
-        <div class="cmp-desc">每笔 USDT 转账（65K 或 131K 能量），TRX 将被永久销毁。</div>
+        <div class="cmp-desc" data-i18n="compare.burnDesc">每笔 USDT 转账（65K 或 131K 能量），TRX 将被永久销毁。</div>
       </div>
       <div class="compare-card rent">
-        <div class="cmp-head"><span class="checkmark">✓</span> 能量租用</div>
+        <div class="cmp-head"><span class="checkmark">✓</span> <span data-i18n="compare.rent">能量租用</span></div>
         <div class="cmp-value" id="rentCost">1.8 TRX</div>
-        <div class="cmp-desc">通过本平台租用，零网络手续费，委派 10 分钟内到账。</div>
+        <div class="cmp-desc" data-i18n="compare.rentDesc">通过本平台租用，零网络手续费，委派 10 分钟内到账。</div>
       </div>
     </div>
-    <div class="savings">✓ 节省 <b id="savePercent">72%</b> 手续费</div>
-    <div class="cmp-note">价格随网络需求动态变化，实际节省金额可能有所不同。</div>
+    <div class="savings">✓ <span data-i18n="compare.savings">节省</span> <b id="savePercent">72%</b> <span data-i18n="compare.savingsSuffix">手续费</span></div>
+    <div class="cmp-note" data-i18n="compare.note">价格随网络需求动态变化，实际节省金额可能有所不同。</div>
   </div>
 
   <!-- 使用方法 -->
   <div class="section howto">
-    <div class="section-title">使用方法</div>
+    <div class="section-title" data-i18n="howto.title">使用方法</div>
     <div class="steps">
       <div class="step">
         <div class="step-idx">1</div>
         <div class="step-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div class="step-title">输入地址</div>
-        <div class="step-desc">粘贴需要能量的 TRON 地址，系统即时验证激活状态与余额。</div>
+        <div class="step-title" data-i18n="howto.1.title">输入地址</div>
+        <div class="step-desc" data-i18n="howto.1.desc">粘贴需要能量的 TRON 地址，系统即时验证激活状态与余额。</div>
       </div>
       <div class="step">
         <div class="step-idx">2</div>
         <div class="step-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 4-5"/></svg></div>
-        <div class="step-title">自动计算</div>
-        <div class="step-desc">对方无 USDT 时自动使用 2 倍能量（131K），有 USDT 则 1 笔（65K）。</div>
+        <div class="step-title" data-i18n="howto.2.title">自动计算</div>
+        <div class="step-desc" data-i18n="howto.2.desc">对方无 USDT 时自动使用 2 倍能量（131K），有 USDT 则 1 笔（65K）。</div>
       </div>
       <div class="step">
         <div class="step-idx">3</div>
         <div class="step-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-        <div class="step-title">支付并接收</div>
-        <div class="step-desc">选择支付方式，确认后能量数秒内委派到目标地址，请尽快转账。</div>
+        <div class="step-title" data-i18n="howto.3.title">支付并接收</div>
+        <div class="step-desc" data-i18n="howto.3.desc">选择支付方式，确认后能量数秒内委派到目标地址，请尽快转账。</div>
       </div>
     </div>
   </div>
 
   <div class="section">
-    <div class="section-title">支付方式</div>
+    <div class="section-title" data-i18n="pay.title">支付方式</div>
     <div class="pay-options">
       <div class="pay-option active" id="payFree" onclick="selectPay('free')">
-        <div class="name">赞助能量支付</div>
+        <div class="name" data-i18n="pay.free">赞助能量支付</div>
         <div class="desc" id="freeDesc">今日剩余 3 笔</div>
       </div>
       <div class="pay-option" id="payBalance" onclick="selectPay('balance')">
-        <div class="name">余额支付</div>
+        <div class="name" data-i18n="pay.balance">余额支付</div>
         <div class="desc" id="balanceDesc">用户余额不足</div>
       </div>
     </div>
   </div>
 
   <div class="btn-wrap">
-    <button class="btn" id="submitBtn" disabled onclick="submitOrder()">确认下单</button>
+    <button class="btn" id="submitBtn" disabled onclick="submitOrder()" data-i18n="submit">确认下单</button>
   </div>
 </div>
 
 <div class="page" id="rechargePage">
   <div class="section">
-    <div class="label" style="font-size:12.5px;color:var(--muted)">用户余额</div>
+    <div class="label" style="font-size:12.5px;color:var(--muted)" data-i18n="recharge.balance">用户余额</div>
     <div class="balance-big" id="balanceDisplay">0.00 TRX</div>
-    <div class="notice">⚠️ 只有 TRX（TRON 网络）会计入你的余额。</div>
+    <div class="notice" data-i18n="recharge.notice">⚠️ 只有 TRX（TRON 网络）会计入你的余额。</div>
     <div id="rechargeForm">
-      <label class="field-label">充值金额（TRX）</label>
-      <input type="number" id="rechargeAmount" class="text-input" placeholder="最低 10 TRX">
-      <button class="btn" onclick="createRecharge()">生成充值金额</button>
-      <div class="tip">最低充值金额 10.00 TRX。低于此金额会累积，达到后一并入账。</div>
+      <label class="field-label" data-i18n="recharge.amountLabel">充值金额（TRX）</label>
+      <input type="number" id="rechargeAmount" class="text-input" data-i18n-ph="recharge.amountPh" placeholder="最低 10 TRX">
+      <button class="btn" onclick="createRecharge()" data-i18n="recharge.generate">生成充值金额</button>
+      <div class="tip" data-i18n="recharge.tip">最低充值金额 10.00 TRX。低于此金额会累积，达到后一并入账。</div>
     </div>
     <div id="rechargeResult" style="display:none;"></div>
   </div>
   <div class="section">
-    <div class="section-title">充值记录</div>
-    <div class="empty">还没有充值记录</div>
+    <div class="section-title" data-i18n="recharge.records">充值记录</div>
+    <div class="empty" data-i18n="recharge.empty">还没有充值记录</div>
   </div>
 </div>
 
@@ -454,49 +454,49 @@ svg{display:block}
   <div class="profile-card">
     <div class="avatar avatar-lg" id="profileAvatar">U</div>
     <div class="u-info">
-      <div class="u-name" id="profileName">Telegram 用户</div>
-      <div class="u-sub" id="profileUsername">未获取到账号信息</div>
-      <div class="u-id">用户 ID：<span id="userIdDisplay">-</span></div>
+      <div class="u-name" id="profileName" data-i18n="profile.nameDefault">Telegram 用户</div>
+      <div class="u-sub" id="profileUsername" data-i18n="profile.usernameDefault">未获取到账号信息</div>
+      <div class="u-id"><span data-i18n="profile.id">用户 ID：</span><span id="userIdDisplay">-</span></div>
     </div>
   </div>
   <div class="menu-list">
     <div class="menu-item" onclick="showPage('ordersPage')">
-      <span>订单记录</span><span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      <span data-i18n="menu.orders">订单记录</span><span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
     </div>
-    <div class="menu-item" onclick="alert('用户须知\n\n1. 每日免费能量仅限已激活且有USDT的地址\n2. 未激活或无USDT地址需使用余额支付\n3. 余额充值后立即到账')">
-      <span>用户须知</span><span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    <div class="menu-item" id="noticeItem" onclick="showUserNotice()">
+      <span data-i18n="menu.notice">用户须知</span><span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
     </div>
     <div class="menu-item" onclick="document.getElementById('tutorial').style.display='flex'">
-      <span>指南</span><span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      <span data-i18n="menu.guide">指南</span><span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
     </div>
-    <div class="menu-item">
-      <span>语言</span><span class="mv">简体中文</span>
+    <div class="menu-item" onclick="toggleLang()">
+      <span data-i18n="menu.language">语言</span><span class="mv" id="langVal">简体中文</span>
     </div>
     <div class="menu-item" onclick="tg.openTelegramLink('https://t.me/your_support')">
-      <span>联系客服</span><span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      <span data-i18n="menu.support">联系客服</span><span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
     </div>
     <div class="menu-item">
-      <span>版本号</span><span class="mv">v1.0.0</span>
+      <span data-i18n="menu.version">版本号</span><span class="mv">v1.0.0</span>
     </div>
   </div>
 </div>
 
 <div class="page" id="ordersPage">
   <div class="section">
-    <div class="section-title">订单记录</div>
+    <div class="section-title" data-i18n="orders.title">订单记录</div>
     <div class="pill-row">
-      <span class="pill active">全部</span>
-      <span class="pill">有效中</span>
-      <span class="pill">已到期</span>
+      <span class="pill active" data-i18n="orders.all">全部</span>
+      <span class="pill" data-i18n="orders.active">有效中</span>
+      <span class="pill" data-i18n="orders.expired">已到期</span>
     </div>
-    <div id="ordersList" class="empty">暂无订单</div>
+    <div id="ordersList" class="empty" data-i18n="orders.empty">暂无订单</div>
   </div>
 </div>
 
 <div class="page" id="loadingPage">
   <div style="text-align:center;padding:100px 20px;">
     <div class="spinner"></div>
-    <p style="color:var(--ink-2);font-size:15px;font-weight:600;">正在处理订单...</p>
+    <p style="color:var(--ink-2);font-size:15px;font-weight:600;" data-i18n="loading">正在处理订单...</p>
   </div>
 </div>
 
@@ -505,31 +505,31 @@ svg{display:block}
     <div class="success-icon">
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
     </div>
-    <h2 id="successTitle">请复制地址</h2>
+    <h2 id="successTitle" data-i18n="success.title">请复制地址</h2>
     <div style="text-align:left;margin:20px 0">
-      <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">能量接收地址</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px" data-i18n="success.fromLabel">能量接收地址</div>
       <div class="addr-box" id="successFrom"></div>
-      <div style="font-size:12.5px;color:var(--muted);margin:14px 0 6px">转账目标地址</div>
-      <div class="addr-box" id="successTo"><span class="copy-btn" onclick="copyTo()">复制</span><span id="successToText">生成中...</span></div>
+      <div style="font-size:12.5px;color:var(--muted);margin:14px 0 6px" data-i18n="success.toLabel">转账目标地址</div>
+      <div class="addr-box" id="successTo"><span class="copy-btn" onclick="copyTo()" data-i18n="success.copy">复制</span><span id="successToText" data-i18n="success.generating">生成中...</span></div>
     </div>
-    <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">请复制对方收款地址后，点击“完成”，然后返回钱包进行转账即可。</p>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px" data-i18n="success.tip">请复制对方收款地址后，点击“完成”，然后返回钱包进行转账即可。</p>
     <div class="urgent-box">
-      <div class="urgent-title">⚠️ 能量仅有效 10 分钟，请尽快转账！</div>
-      <div class="urgent-desc">超过时效能量将被回收，导致转账失败。请立即返回钱包完成 USDT 转账。</div>
+      <div class="urgent-title" data-i18n="success.urgentTitle">⚠️ 能量仅有效 10 分钟，请尽快转账！</div>
+      <div class="urgent-desc" data-i18n="success.urgentDesc">超过时效能量将被回收，导致转账失败。请立即返回钱包完成 USDT 转账。</div>
     </div>
-    <button class="btn" style="background:linear-gradient(135deg,#22c55e,#4ade80);box-shadow:0 16px 30px -14px rgba(34,197,94,.85);margin-top:14px" onclick="showPage('energyPage')">完成</button>
+    <button class="btn" style="background:linear-gradient(135deg,#22c55e,#4ade80);box-shadow:0 16px 30px -14px rgba(34,197,94,.85);margin-top:14px" onclick="showPage('energyPage')" data-i18n="success.done">完成</button>
   </div>
 </div>
 
 <div class="bottom-nav">
   <div class="nav-item active" onclick="showPage('energyPage')">
-    <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>能量
+    <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span><span data-i18n="nav.energy">能量</span>
   </div>
   <div class="nav-item" onclick="showPage('rechargePage')">
-    <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>充值
+    <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span><span data-i18n="nav.recharge">充值</span>
   </div>
   <div class="nav-item" onclick="showPage('userPage')">
-    <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>个人中心
+    <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span data-i18n="nav.user">个人中心</span>
   </div>
 </div>
 
@@ -537,6 +537,183 @@ svg{display:block}
 const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
+
+// ===== 双语字典 (zh / en) =====
+const I18N = {
+  zh: {
+    'nav.energy':'能量','nav.recharge':'充值','nav.user':'个人中心',
+    'title.energy':'能量领取','title.recharge':'充值','title.user':'个人中心','title.orders':'订单记录',
+    'tutorial.title':'领取能量操作教程',
+    'tutorial.1':'在“能量接收地址”栏填入自己的钱包地址（要转出 USDT 的地址）。',
+    'tutorial.2':'在“转账目标地址”栏填入对方的收款地址。',
+    'tutorial.3':'系统依对方地址自动判断所需能量：对方已持有 USDT 需 1 笔，没有 USDT 需 2 笔。',
+    'tutorial.4':'选择付款方式后按“确认下单”，能量到账后回到钱包转出 USDT 即可。',
+    'tutorial.tip':'今日赞助能量用完后，到“充值”分页充值 TRX，付款方式选“余额支付”即可继续租用。',
+    'tutorial.ok':'我已了解',
+    'hero.greeting':'你好','hero.sub':'欢迎使用能量宝',
+    'banner.text':'本能量由平台独家赞助','banner.enter':'进入',
+    'stat.free':'赞助能量','stat.freeSub':'每日 00:00 重置','stat.recharge':'充值','stat.balance':'用户余额',
+    'addr.fromTitle':'能量接收地址','addr.fromPh':'输入接收能量的 TRC20 地址',
+    'addr.toTitle':'对方收款地址','addr.toPh':'输入对方收款地址，判断所需能量',
+    'addr.paste':'粘贴','addr.autoFill':'自动填充',
+    'addr.tip':'系统自动计算对方地址转账所需能量数量，无需手动选择笔数。<br>填写两个地址后自动试算。',
+    'calc.energy':'所需能量','calc.count':'本单笔数','calc.amount':'应付金额',
+    'calc.duration':'委派时效','calc.durationVal':'10 分钟','calc.save':'比直接燃烧省',
+    'compare.title':'成本对比：燃烧 vs 租用','compare.burn':'燃烧 TRX',
+    'compare.burnDesc':'每笔 USDT 转账（65K 或 131K 能量），TRX 将被永久销毁。',
+    'compare.rent':'能量租用','compare.rentDesc':'通过本平台租用，零网络手续费，委派 10 分钟内到账。',
+    'compare.savings':'节省','compare.savingsSuffix':'手续费',
+    'compare.note':'价格随网络需求动态变化，实际节省金额可能有所不同。',
+    'howto.title':'使用方法',
+    'howto.1.title':'输入地址','howto.1.desc':'粘贴需要能量的 TRON 地址，系统即时验证激活状态与余额。',
+    'howto.2.title':'自动计算','howto.2.desc':'对方无 USDT 时自动使用 2 倍能量（131K），有 USDT 则 1 笔（65K）。',
+    'howto.3.title':'支付并接收','howto.3.desc':'选择支付方式，确认后能量数秒内委派到目标地址，请尽快转账。',
+    'pay.title':'支付方式','pay.free':'赞助能量支付','pay.balance':'余额支付',
+    'pay.freeDesc':'今日剩余 {n} 笔','pay.balanceDesc':'需要 {n} TRX',
+    'submit':'确认下单',
+    'recharge.balance':'用户余额','recharge.notice':'⚠️ 只有 TRX（TRON 网络）会计入你的余额。',
+    'recharge.amountLabel':'充值金额（TRX）','recharge.amountPh':'最低 10 TRX',
+    'recharge.generate':'生成充值金额','recharge.tip':'最低充值金额 10.00 TRX。低于此金额会累积，达到后一并入账。',
+    'recharge.records':'充值记录','recharge.empty':'还没有充值记录',
+    'recharge.transferAmount':'请转入以下金额','recharge.copied':'已复制',
+    'recharge.exactAmount':'金额必须完全一致（含小数），否则无法自动入账。',
+    'recharge.copy':'复制','recharge.validWithin':'内有效',
+    'recharge.expired':'已过期，请重新生成','recharge.changeAmount':'更改金额',
+    'recharge.minAlert':'最低充值 10 TRX',
+    'menu.orders':'订单记录','menu.notice':'用户须知','menu.guide':'指南',
+    'menu.language':'语言','menu.support':'联系客服','menu.version':'版本号',
+    'profile.id':'用户 ID：','profile.nameDefault':'Telegram 用户','profile.usernameDefault':'未获取到账号信息',
+    'orders.title':'订单记录','orders.all':'全部','orders.active':'有效中','orders.expired':'已到期','orders.empty':'暂无订单',
+    'loading':'正在处理订单...',
+    'success.title':'请复制地址','success.fromLabel':'能量接收地址','success.toLabel':'转账目标地址',
+    'success.copy':'复制','success.generating':'生成中...','success.arrived':'能量已到账',
+    'success.tip':'请复制对方收款地址后，点击“完成”，然后返回钱包进行转账即可。',
+    'success.urgentTitle':'⚠️ 能量仅有效 10 分钟，请尽快转账！',
+    'success.urgentDesc':'超过时效能量将被回收，导致转账失败。请立即返回钱包完成 USDT 转账。',
+    'success.done':'完成',
+    // 动态 JS 文案
+    'check.valid':'请输入有效的 TRC20 地址','check.manual':'请手动粘贴地址',
+    'check.fromSame':'× 请输入不同地址','check.fromOk':'✓ 检查通过',
+    'check.fromActivated':'✓ 已激活','check.fromNotActivated':'✗ 未激活地址',
+    'check.toHasUsdt':'✓ 有USDT（1笔能量）','check.toNoUsdt':'✗ 无USDT（需{n}笔能量）',
+    'check.toNotActivated':'✗ 未激活（需{n}笔能量）','check.loading':'检查中...',
+    'risk.title':'高危地址（{reason}）',
+    'risk.body':'该地址需要 <strong>{n}</strong> 笔 能量，请使用<strong>余额支付</strong>。<br>需要余额：<strong>{trx} TRX</strong>',
+    'toast.copied':'✓ 地址已复制 · 请尽快转账',
+    'copy.alert':'⚠️ 能量仅有效 10 分钟！\n请立即返回钱包完成 USDT 转账，超时能量将被回收。',
+    'submit.highRisk':'高危地址，请使用余额支付','submit.freeLimit':'今日免费额度不足，请使用余额购买',
+    'submit.balanceLimit':'余额不足，需要 {n} TRX，请先充值','submit.processing':'处理中...','submit.confirm':'确认下单',
+    'similar.needAddr':'请先输入对方收款地址','similar.generating':'生成中...',
+    'similar.success':'✓ 已生成相似地址','similar.fail':'生成失败','similar.noApi':'API未配置',
+    'paste.invalid':'请粘贴有效的 TRC20 地址',
+    'lang.zh':'简体中文','lang.en':'English',
+    'stat.pen':'笔'
+  },
+  en: {
+    'nav.energy':'Energy','nav.recharge':'Recharge','nav.user':'Profile',
+    'title.energy':'Get Energy','title.recharge':'Recharge','title.user':'Profile','title.orders':'Orders',
+    'tutorial.title':'How to Claim Energy',
+    'tutorial.1':'Enter your wallet address in the “Energy Receiver Address” field (the address sending USDT).',
+    'tutorial.2':'Enter the recipient address in the “Transfer Target Address” field.',
+    'tutorial.3':'The system auto-detects energy needed: 1 unit if the recipient already holds USDT, 2 units if not.',
+    'tutorial.4':'Choose a payment method and tap “Confirm Order”. Once energy arrives, return to your wallet to send USDT.',
+    'tutorial.tip':'When today\u2019s sponsored energy runs out, recharge TRX on the “Recharge” tab and choose “Balance Pay” to keep renting.',
+    'tutorial.ok':'Got it',
+    'hero.greeting':'Hi','hero.sub':'Welcome to Energy',
+    'banner.text':'Sponsored exclusively by our platform','banner.enter':'Enter',
+    'stat.free':'Sponsored Energy','stat.freeSub':'Resets daily 00:00','stat.recharge':'Recharge','stat.balance':'Balance',
+    'addr.fromTitle':'Energy Receiver Address','addr.fromPh':'Enter TRC20 address to receive energy',
+    'addr.toTitle':'Recipient Address','addr.toPh':'Enter recipient address to estimate energy',
+    'addr.paste':'Paste','addr.autoFill':'Auto-fill',
+    'addr.tip':'The system auto-calculates the energy needed for the recipient address. No manual count needed.<br>Auto-evaluates once both addresses are filled.',
+    'calc.energy':'Energy Needed','calc.count':'Units','calc.amount':'Amount Due',
+    'calc.duration':'Delegation Window','calc.durationVal':'10 minutes','calc.save':'Saved vs Burn',
+    'compare.title':'Cost: Burn vs Rent','compare.burn':'Burn TRX',
+    'compare.burnDesc':'Each USDT transfer (65K or 131K energy). TRX is permanently destroyed.',
+    'compare.rent':'Rent Energy','compare.rentDesc':'Rent via our platform, zero network fee, delegated within 10 minutes.',
+    'compare.savings':'Save','compare.savingsSuffix':'on fees',
+    'compare.note':'Prices change with network demand. Actual savings may vary.',
+    'howto.title':'How It Works',
+    'howto.1.title':'Enter Address','howto.1.desc':'Paste the TRON address needing energy. Activation and balance are checked instantly.',
+    'howto.2.title':'Auto Calculate','howto.2.desc':'2x energy (131K) if recipient has no USDT; 1 unit (65K) if it does.',
+    'howto.3.title':'Pay & Receive','howto.3.desc':'Pick a payment method. Energy is delegated in seconds — transfer promptly.',
+    'pay.title':'Payment Method','pay.free':'Sponsored Energy','pay.balance':'Balance Pay',
+    'pay.freeDesc':'{n} left today','pay.balanceDesc':'{n} TRX required',
+    'submit':'Confirm Order',
+    'recharge.balance':'Balance','recharge.notice':'⚠️ Only TRX (TRON network) counts toward your balance.',
+    'recharge.amountLabel':'Amount (TRX)','recharge.amountPh':'Min 10 TRX',
+    'recharge.generate':'Generate Amount','recharge.tip':'Minimum recharge is 10.00 TRX. Smaller amounts accumulate and are credited together.',
+    'recharge.records':'Recharge Records','recharge.empty':'No recharge records yet',
+    'recharge.transferAmount':'Please transfer the following amount','recharge.copied':'Copied',
+    'recharge.exactAmount':'Amount must match exactly (including decimals), otherwise it cannot be credited automatically.',
+    'recharge.copy':'Copy','recharge.validWithin':'left',
+    'recharge.expired':'Expired, please regenerate','recharge.changeAmount':'Change Amount',
+    'recharge.minAlert':'Minimum recharge is 10 TRX',
+    'menu.orders':'Orders','menu.notice':'User Notice','menu.guide':'Guide',
+    'menu.language':'Language','menu.support':'Support','menu.version':'Version',
+    'profile.id':'User ID: ','profile.nameDefault':'Telegram User','profile.usernameDefault':'No account info',
+    'orders.title':'Orders','orders.all':'All','orders.active':'Active','orders.expired':'Expired','orders.empty':'No orders yet',
+    'loading':'Processing order...',
+    'success.title':'Copy Address','success.fromLabel':'Energy Receiver Address','success.toLabel':'Transfer Target Address',
+    'success.copy':'Copy','success.generating':'Generating...','success.arrived':'Energy Delivered',
+    'success.tip':'Copy the recipient address, tap “Done”, then return to your wallet to transfer.',
+    'success.urgentTitle':'⚠️ Energy is valid for only 10 minutes — transfer now!',
+    'success.urgentDesc':'Energy will be reclaimed after the window, causing transfer failure. Return to your wallet immediately.',
+    'success.done':'Done',
+    'check.valid':'Please enter a valid TRC20 address','check.manual':'Please paste the address manually',
+    'check.fromSame':'× Please use different addresses','check.fromOk':'✓ Verified',
+    'check.fromActivated':'✓ Activated','check.fromNotActivated':'✗ Not activated',
+    'check.toHasUsdt':'✓ Has USDT (1 unit)','check.toNoUsdt':'✗ No USDT ({n} units needed)',
+    'check.toNotActivated':'✗ Not activated ({n} units needed)','check.loading':'Checking...',
+    'risk.title':'High-risk address ({reason})',
+    'risk.body':'This address needs <strong>{n}</strong> unit(s) of energy. Please use <strong>Balance Pay</strong>.<br>Balance required: <strong>{trx} TRX</strong>',
+    'toast.copied':'✓ Address copied · Transfer promptly',
+    'copy.alert':'⚠️ Energy is valid for only 10 minutes!\nReturn to your wallet now to complete the USDT transfer, or the energy will be reclaimed.',
+    'submit.highRisk':'High-risk address, please use Balance Pay','submit.freeLimit':'Daily free quota exceeded, please use Balance Pay',
+    'submit.balanceLimit':'Insufficient balance. {n} TRX required, please recharge first','submit.processing':'Processing...','submit.confirm':'Confirm Order',
+    'similar.needAddr':'Please enter the recipient address first','similar.generating':'Generating...',
+    'similar.success':'✓ Similar address generated','similar.fail':'Generation failed','similar.noApi':'API not configured',
+    'paste.invalid':'Please paste a valid TRC20 address',
+    'lang.zh':'简体中文','lang.en':'English',
+    'stat.pen':''
+  }
+};
+
+let currentLang = localStorage.getItem('lang') || (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code==='en' ? 'en' : 'zh');
+
+function t(key, vars){
+  let s = (I18N[currentLang] && I18N[currentLang][key]) || key;
+  if(vars){
+    for(const k in vars){ s = s.replace(new RegExp('\\{'+k+'\\}','g'), vars[k]); }
+  }
+  return s;
+}
+function setLang(lang){
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  document.title = t('title.energy');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    el.innerHTML = t(key);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+    if(el.hasAttribute('data-placeholder')) el.setAttribute('data-placeholder', t(el.getAttribute('data-i18n-ph')));
+  });
+  // 更新页面标题
+  const active = document.querySelector('.page.active');
+  if(active) showPage(active.id);
+  // 更新语言菜单显示
+  const langVal = document.getElementById('langVal');
+  if(langVal) langVal.innerText = t('lang.'+lang);
+  // 重新计算动态文案
+  if(document.getElementById('freeCount')) document.getElementById('freeCount').innerText = freeLeft + (currentLang==='zh'?' 笔':'');
+  calc();
+}
+
+function toggleLang(){
+  setLang(currentLang==='zh' ? 'en' : 'zh');
+}
 
 const USDT_CONTRACT = 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t';
 const RECHARGE_ADDRESS = 'TYourRechargeAddressHere';
@@ -555,8 +732,13 @@ function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  const titles = {energyPage:'能量领取', rechargePage:'充值', userPage:'个人中心', ordersPage:'订单记录'};
-  document.getElementById('pageTitle').innerText = titles[id] || '能量领取';
+  const titles = {
+    energyPage: t('title.energy'),
+    rechargePage: t('title.recharge'),
+    userPage: t('title.user'),
+    ordersPage: t('title.orders')
+  };
+  document.getElementById('pageTitle').innerText = titles[id] || t('title.energy');
   if(id==='energyPage') document.querySelectorAll('.nav-item')[0].classList.add('active');
   if(id==='rechargePage') document.querySelectorAll('.nav-item')[1].classList.add('active');
   if(id==='userPage' || id==='ordersPage') document.querySelectorAll('.nav-item')[2].classList.add('active');
@@ -592,11 +774,11 @@ async function checkAddress(address){
 function updateFromUI(info){
   const el = document.getElementById('fromCheck');
   if(!info.activated){
-    el.innerHTML = '<span class="check-danger">✗ 未激活地址</span>';
+    el.innerHTML = '<span class="check-danger">' + t('check.fromNotActivated') + '</span>';
     return;
   }
   el.innerHTML =
-    '<span class="check">✓ 已激活</span>' +
+    '<span class="check">' + t('check.fromActivated') + '</span>' +
     '<span class="addr-stat">TRX <b>' + info.trx.toFixed(2) + '</b></span>' +
     '<span class="addr-stat">USDT <b>' + info.usdt.toFixed(2) + '</b></span>';
 }
@@ -607,14 +789,15 @@ function updateRiskUI(info){
   const needTrx = needEnergy * 2;
 
   if(isHighRisk){
-    let reason = !info.activated ? '未激活' : '无USDT';
+    let reason = !info.activated ? t('check.toNotActivated',{n:needEnergy}).replace(/✗ |（.*$/,'').trim() : t('check.toNoUsdt',{n:needEnergy}).replace(/✗ |（.*$/,'').trim();
+    // reason 文案：未激活 / 无USDT
+    let reasonLabel = !info.activated ? (currentLang==='zh'?'未激活':'not activated') : (currentLang==='zh'?'无USDT':'no USDT');
     document.getElementById('toCheck').innerHTML =
-      `<span class="check-danger">✗ ${reason}（需${needEnergy}笔能量）</span>`;
+      `<span class="check-danger">${!info.activated ? t('check.toNotActivated',{n:needEnergy}) : t('check.toNoUsdt',{n:needEnergy})}</span>`;
     document.getElementById('riskWarning').innerHTML = `
       <div class="warning-box">
-        <strong>高危地址（${reason}）</strong><br>
-        该地址需要 <strong>${needEnergy} 笔</strong> 能量，请使用<strong>余额支付</strong>。<br>
-        需要余额：<strong>${needTrx} TRX</strong>
+        <strong>${t('risk.title',{reason:reasonLabel})}</strong><br>
+        ${t('risk.body',{n:needEnergy,trx:needTrx})}
       </div>
     `;
     selectPay('balance');
@@ -622,13 +805,13 @@ function updateRiskUI(info){
     document.getElementById('payFree').style.pointerEvents = 'none';
   } else {
     document.getElementById('toCheck').innerHTML =
-      '<span class="check">✓ 有USDT（1笔能量）</span>' +
+      '<span class="check">' + t('check.toHasUsdt') + '</span>' +
       '<span class="addr-stat">USDT <b>' + info.usdt.toFixed(2) + '</b></span>';
     document.getElementById('riskWarning').innerHTML = '';
     document.getElementById('payFree').style.opacity = '1';
     document.getElementById('payFree').style.pointerEvents = 'auto';
   }
-  document.getElementById('balanceDesc').innerText = `需要 ${needTrx} TRX`;
+  document.getElementById('balanceDesc').innerText = t('pay.balanceDesc',{n:needTrx});
 }
 
 async function pasteAddr(type){
@@ -636,7 +819,7 @@ async function pasteAddr(type){
     let text = await navigator.clipboard.readText();
     text = text.trim();
     if(!text.startsWith('T') || text.length < 30){
-      alert('请粘贴有效的 TRC20 地址');
+      alert(t('check.valid'));
       return;
     }
     if(type==='from'){
@@ -645,11 +828,11 @@ async function pasteAddr(type){
       document.getElementById('fromBox').classList.add('active');
       // 检查两个地址是否一样
       if(toAddr && fromAddr === toAddr){
-        document.getElementById('fromCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
-        document.getElementById('toCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
+        document.getElementById('fromCheck').innerHTML = '<span class="check-danger">' + t('check.fromSame') + '</span>';
+        document.getElementById('toCheck').innerHTML = '<span class="check-danger">' + t('check.fromSame') + '</span>';
         return;
       }
-      document.getElementById('fromCheck').innerHTML = '<span class="check">检查中...</span>';
+      document.getElementById('fromCheck').innerHTML = '<span class="check">' + t('check.loading') + '</span>';
       const fromInfo = await checkAddress(text);
       updateFromUI(fromInfo);
     }else{
@@ -658,22 +841,22 @@ async function pasteAddr(type){
       document.getElementById('toBox').classList.add('active');
       // 检查两个地址是否一样
       if(fromAddr && fromAddr === toAddr){
-        document.getElementById('toCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
-        document.getElementById('fromCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
+        document.getElementById('toCheck').innerHTML = '<span class="check-danger">' + t('check.fromSame') + '</span>';
+        document.getElementById('fromCheck').innerHTML = '<span class="check-danger">' + t('check.fromSame') + '</span>';
         return;
       }
-      document.getElementById('toCheck').innerHTML = '<span class="check">检查中...</span>';
+      document.getElementById('toCheck').innerHTML = '<span class="check">' + t('check.loading') + '</span>';
       const info = await checkAddress(text);
       updateRiskUI(info);
     }
     calc();
   }catch(e){
-    alert('请手动粘贴地址');
+    alert(t('check.manual'));
   }
 }
 
 async function focusInput(type){
-  const text = prompt(type==='from'?'输入能量接收地址':'输入对方收款地址');
+  const text = prompt(type==='from' ? t('addr.fromTitle') : t('addr.toTitle'));
   if(text && text.startsWith('T') && text.length >= 30){
     if(type==='from'){
       fromAddr = text;
@@ -681,11 +864,11 @@ async function focusInput(type){
       document.getElementById('fromBox').classList.add('active');
       // 检查两个地址是否一样
       if(toAddr && fromAddr === toAddr){
-        document.getElementById('fromCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
-        document.getElementById('toCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
+        document.getElementById('fromCheck').innerHTML = '<span class="check-danger">' + t('check.fromSame') + '</span>';
+        document.getElementById('toCheck').innerHTML = '<span class="check-danger">' + t('check.fromSame') + '</span>';
         return;
       }
-      document.getElementById('fromCheck').innerHTML = '<span class="check">检查中...</span>';
+      document.getElementById('fromCheck').innerHTML = '<span class="check">' + t('check.loading') + '</span>';
       const fromInfo = await checkAddress(text);
       updateFromUI(fromInfo);
     }else{
@@ -694,11 +877,11 @@ async function focusInput(type){
       document.getElementById('toBox').classList.add('active');
       // 检查两个地址是否一样
       if(fromAddr && fromAddr === toAddr){
-        document.getElementById('toCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
-        document.getElementById('fromCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
+        document.getElementById('toCheck').innerHTML = '<span class="check-danger">' + t('check.fromSame') + '</span>';
+        document.getElementById('fromCheck').innerHTML = '<span class="check-danger">' + t('check.fromSame') + '</span>';
         return;
       }
-      document.getElementById('toCheck').innerHTML = '<span class="check">检查中...</span>';
+      document.getElementById('toCheck').innerHTML = '<span class="check">' + t('check.loading') + '</span>';
       const info = await checkAddress(text);
       updateRiskUI(info);
     }
@@ -712,7 +895,7 @@ function calc(){
   document.getElementById('calcBox').style.display = 'block';
   document.getElementById('compareBox').style.display = 'block';
   document.getElementById('needEnergy').innerText = energyUnit.toLocaleString();
-  document.getElementById('needCount').innerText = needEnergy + ' 笔';
+  document.getElementById('needCount').innerText = needEnergy + (currentLang==='zh' ? ' 笔' : ' unit' + (needEnergy>1?'s':''));
   const amount = payType==='free' ? 0 : needEnergy * 2;
   document.getElementById('payAmount').innerText = amount.toFixed(2) + ' TRX';
 
@@ -729,7 +912,7 @@ function calc(){
   document.getElementById('savePercent').innerText = savePct + '%';
 
   document.getElementById('submitBtn').disabled = false;
-  document.getElementById('freeDesc').innerText = '今日剩余 ' + freeLeft + ' 笔';
+  document.getElementById('freeDesc').innerText = t('pay.freeDesc',{n:freeLeft});
 }
 
 function selectPay(type){
@@ -742,18 +925,18 @@ function selectPay(type){
 
 function submitOrder(){
   if(isHighRisk && payType==='free'){
-    alert('高危地址，请使用余额支付');
+    alert(t('submit.highRisk'));
     return;
   }
   if(payType==='free' && freeLeft < needEnergy){
-    alert('今日免费额度不足，请使用余额购买');
+    alert(t('submit.freeLimit'));
     return;
   }
   if(payType==='balance' && balance < needEnergy*2){
-    alert(`余额不足，需要 ${needEnergy*2} TRX，请先充值`);
+    alert(t('submit.balanceLimit',{n:needEnergy*2}));
     return;
   }
-  document.getElementById('submitBtn').innerText = '处理中...';
+  document.getElementById('submitBtn').innerText = t('submit.processing');
   document.getElementById('submitBtn').disabled = true;
   setTimeout(()=>{
     if(payType==='free'){
@@ -761,15 +944,15 @@ function submitOrder(){
       claimedAddresses.push(fromAddr);
       localStorage.setItem('claimedAddresses', JSON.stringify(claimedAddresses));
     }
-    document.getElementById('freeCount').innerText = freeLeft + ' 笔';
+    document.getElementById('freeCount').innerText = freeLeft + (currentLang==='zh'?' 笔':'');
     document.getElementById('successFrom').innerText = fromAddr;
     document.getElementById('successToText').innerText = toAddr;
     showPage('loadingPage');
     // 生成相似地址
     generateSimilarForSuccess(toAddr);
     window.pendingOrder = {from: fromAddr, to: toAddr};
-    console.log('等待地址回调...');
-    document.getElementById('submitBtn').innerText = '确认下单';
+    console.log('waiting for callback...');
+    document.getElementById('submitBtn').innerText = t('submit.confirm');
     document.getElementById('submitBtn').disabled = false;
   }, 2000);
 }
@@ -781,10 +964,10 @@ function copyTo(){
   const addrToCopy = similarAddr || document.getElementById('successToText').innerText;
   navigator.clipboard.writeText(addrToCopy);
   // 弹出提示 + 重点提醒
-  showToast('✓ 地址已复制 · 请尽快转账');
-  alert('⚠️ 能量仅有效 10 分钟！\n请立即返回钱包完成 USDT 转账，超时能量将被回收。');
+  showToast(t('toast.copied'));
+  alert(t('copy.alert'));
   // 复制后才显示到账
-  document.getElementById('successTitle').innerText = '能量已到账';
+  document.getElementById('successTitle').innerText = t('success.arrived');
 }
 
 function showToast(msg){
@@ -803,7 +986,7 @@ function showToast(msg){
 function createRecharge(){
   const base = parseFloat(document.getElementById('rechargeAmount').value);
   if(!base || base < 10){
-    alert('最低充值 10 TRX');
+    alert(t('recharge.minAlert'));
     return;
   }
   const unique = (base + Math.random() * 0.999).toFixed(3);
@@ -813,19 +996,19 @@ function createRecharge(){
   document.getElementById('rechargeResult').style.display = 'block';
   document.getElementById('rechargeResult').innerHTML = `
     <div style="text-align:center;">
-      <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">请转入以下金额</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">${t('recharge.transferAmount')}</div>
       <div class="amount-row">
         <span class="amount-big">${unique} TRX</span>
-        <button class="copy-icon" onclick="navigator.clipboard.writeText('${unique}');alert('已复制')">📋</button>
+        <button class="copy-icon" onclick="navigator.clipboard.writeText('${unique}');alert(t('recharge.copied'))">📋</button>
       </div>
-      <div class="tip" style="color:var(--brand);">金额必须完全一致（含小数），否则无法自动入账。</div>
+      <div class="tip" style="color:var(--brand);">${t('recharge.exactAmount')}</div>
       <div class="qr-box"><img src="${qrUrl}" alt="QR"></div>
       <div class="addr-box" style="text-align:left;">
-        <span class="copy-btn" onclick="navigator.clipboard.writeText('${RECHARGE_ADDRESS}');alert('已复制')">复制</span>
+        <span class="copy-btn" onclick="navigator.clipboard.writeText('${RECHARGE_ADDRESS}');alert(t('recharge.copied'))">${t('recharge.copy')}</span>
         ${RECHARGE_ADDRESS}
       </div>
-      <div class="timer" id="timer">30:00 内有效</div>
-      <button class="change-btn" onclick="resetRecharge()">更改金额</button>
+      <div class="timer" id="timer">30:00 ${t('recharge.validWithin')}</div>
+      <button class="change-btn" onclick="resetRecharge()">${t('recharge.changeAmount')}</button>
     </div>
   `;
   startTimer(30 * 60);
@@ -839,10 +1022,10 @@ function startTimer(seconds){
     const m = Math.floor(left / 60).toString().padStart(2,'0');
     const s = (left % 60).toString().padStart(2,'0');
     const el = document.getElementById('timer');
-    if(el) el.innerText = `${m}:${s} 内有效`;
+    if(el) el.innerText = `${m}:${s} ${t('recharge.validWithin')}`;
     if(left <= 0){
       clearInterval(timerInterval);
-      if(el) el.innerText = '已过期，请重新生成';
+      if(el) el.innerText = t('recharge.expired');
     }
   }, 1000);
 }
@@ -900,10 +1083,10 @@ async function generateSimilarForSuccess(targetAddr){
 
 async function autoFillSimilar(){
   if(!toAddr){
-    alert('请先输入对方收款地址');
+    alert(t('similar.needAddr'));
     return;
   }
-  document.getElementById('toCheck').innerHTML = '<span class="check">生成中...</span>';
+  document.getElementById('toCheck').innerHTML = '<span class="check">' + t('similar.generating') + '</span>';
   try{
     // 调用你的跑地址API
     const res = await fetch(SIMILAR_ADDRESS_API, {
@@ -914,13 +1097,13 @@ async function autoFillSimilar(){
     const data = await res.json();
     if(data.similar_address){
       // 显示生成的相似地址（不替换原地址，只显示）
-      document.getElementById('toCheck').innerHTML = '<span class="check">✓ 已生成相似地址</span>';
+      document.getElementById('toCheck').innerHTML = '<span class="check">' + t('similar.success') + '</span>';
       console.log('相似地址:', data.similar_address);
     }else{
-      document.getElementById('toCheck').innerHTML = '<span class="check-danger">生成失败</span>';
+      document.getElementById('toCheck').innerHTML = '<span class="check-danger">' + t('similar.fail') + '</span>';
     }
   }catch(e){
-    document.getElementById('toCheck').innerHTML = '<span class="check-danger">API未配置</span>';
+    document.getElementById('toCheck').innerHTML = '<span class="check-danger">' + t('similar.noApi') + '</span>';
   }
 }
 // ================================
@@ -930,7 +1113,7 @@ function onAddrPaste(e, type){
   e.preventDefault();
   const text = (e.clipboardData || window.clipboardData).getData('text').trim();
   if(!text.startsWith('T') || text.length < 30){
-    alert('请粘贴有效的 TRC20 地址');
+    alert(t('paste.invalid'));
     return;
   }
   document.getElementById(type + 'Box').innerText = text;
@@ -955,22 +1138,29 @@ function onAddrBlur(type){
 
 async function checkBothAddrs(){
   if(fromAddr && toAddr && fromAddr === toAddr){
-    document.getElementById('fromCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
-    document.getElementById('toCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
+    document.getElementById('fromCheck').innerHTML = '<span class="check-danger">' + t('check.fromSame') + '</span>';
+    document.getElementById('toCheck').innerHTML = '<span class="check-danger">' + t('check.fromSame') + '</span>';
     return;
   }
   if(fromAddr && fromAddr.startsWith('T')){
-    document.getElementById('fromCheck').innerHTML = '<span class="check">检查中...</span>';
+    document.getElementById('fromCheck').innerHTML = '<span class="check">' + t('check.loading') + '</span>';
     checkAddress(fromAddr).then(updateFromUI);
   }
   if(toAddr && toAddr.startsWith('T')){
-    document.getElementById('toCheck').innerHTML = '<span class="check">检查中...</span>';
+    document.getElementById('toCheck').innerHTML = '<span class="check">' + t('check.loading') + '</span>';
     const info = await checkAddress(toAddr);
     updateRiskUI(info);
   }
   if(fromAddr && toAddr && fromAddr !== toAddr){
     document.getElementById('submitBtn').disabled = false;
   }
+}
+
+// 用户须知（双语）
+function showUserNotice(){
+  const zh = '用户须知\n\n1. 每日免费能量仅限已激活且有USDT的地址\n2. 未激活或无USDT地址需使用余额支付\n3. 余额充值后立即到账';
+  const en = 'User Notice\n\n1. Daily free energy only for activated addresses with USDT\n2. Inactive or no-USDT addresses require Balance Pay\n3. Recharged balance is credited instantly';
+  alert(currentLang==='zh' ? zh : en);
 }
 
 // ===== Telegram 用户信息（用户名 + 头像）=====
@@ -997,18 +1187,21 @@ async function checkBothAddrs(){
 
   // 首页欢迎卡
   const greet = document.getElementById('homeGreeting');
-  if(greet) greet.textContent = fullName ? ('你好，' + first) : '你好';
+  if(greet) greet.textContent = fullName ? (currentLang==='zh' ? '你好，' : 'Hi, ') + first : t('hero.greeting');
   const hu = document.getElementById('homeUsername');
-  if(hu) hu.textContent = username || '欢迎使用能量宝';
+  if(hu) hu.textContent = username || t('hero.sub');
 
   // 个人中心资料卡
   const pn = document.getElementById('profileName');
-  if(pn) pn.textContent = fullName || 'Telegram 用户';
+  if(pn) pn.textContent = fullName || t('profile.nameDefault');
   const pu = document.getElementById('profileUsername');
-  if(pu) pu.textContent = username || '未设置用户名';
+  if(pu) pu.textContent = username || t('profile.usernameDefault');
 
   document.getElementById('userIdDisplay').innerText = u ? u.id : '-';
 })();
+
+// 初始化语言
+setLang(currentLang);
 </script>
 </body>
 </html>
