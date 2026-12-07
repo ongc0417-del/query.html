@@ -108,6 +108,12 @@ svg{display:block}
 .input-box:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.12)}
 .check{color:#16a34a;font-size:12.5px;font-weight:700;margin-top:9px;display:inline-flex;align-items:center;gap:4px}
 .check-danger{color:#ef4444;font-size:12.5px;font-weight:700;margin-top:9px;display:inline-flex;align-items:center;gap:4px}
+.addr-stat{
+  display:inline-flex;align-items:center;gap:4px;margin:9px 0 0 8px;padding:3px 10px;
+  font-size:11.5px;font-weight:600;color:var(--brand-deep);
+  background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.14);border-radius:999px;
+}
+.addr-stat b{font-weight:700;font-variant-numeric:tabular-nums}
 .tip{font-size:12.5px;color:var(--muted);margin-top:11px;line-height:1.6}
 .warning-box{
   background:#fff1f2;border:1px solid #fecdd3;color:#be123c;padding:14px;border-radius:15px;
@@ -475,23 +481,38 @@ async function checkAddress(address){
     const res = await fetch(`https://api.trongrid.io/v1/accounts/${address}`);
     const json = await res.json();
     if(!json.data || json.data.length === 0){
-      return {hasUsdt: false, activated: false};
+      return {hasUsdt: false, activated: false, trx: 0, usdt: 0};
     }
     const data = json.data[0];
     let hasUsdt = false;
-    let activated = true;
+    let usdt = 0;
     if(data.trc20 && Array.isArray(data.trc20)){
       for(const t of data.trc20){
-        if(t[USDT_CONTRACT] && parseFloat(t[USDT_CONTRACT]) > 0){
-          hasUsdt = true;
+        if(t[USDT_CONTRACT]){
+          usdt = parseFloat(t[USDT_CONTRACT]) / 1e6;
+          if(usdt > 0) hasUsdt = true;
           break;
         }
       }
     }
-    return {hasUsdt, activated};
+    const trx = (data.balance || 0) / 1e6;
+    return {hasUsdt, activated: true, trx, usdt};
   }catch(e){
-    return {hasUsdt: false, activated: false};
+    return {hasUsdt: false, activated: false, trx: 0, usdt: 0};
   }
+}
+
+// 渲染「能量接收地址」状态（激活 + TRX + USDT 余额）
+function updateFromUI(info){
+  const el = document.getElementById('fromCheck');
+  if(!info.activated){
+    el.innerHTML = '<span class="check-danger">✗ 未激活地址</span>';
+    return;
+  }
+  el.innerHTML =
+    '<span class="check">✓ 已激活</span>' +
+    '<span class="addr-stat">TRX <b>' + info.trx.toFixed(2) + '</b></span>' +
+    '<span class="addr-stat">USDT <b>' + info.usdt.toFixed(2) + '</b></span>';
 }
 
 function updateRiskUI(info){
@@ -501,7 +522,8 @@ function updateRiskUI(info){
 
   if(isHighRisk){
     let reason = !info.activated ? '未激活' : '无USDT';
-    document.getElementById('toCheck').innerHTML = `<span class="check-danger">✗ ${reason}</span>`;
+    document.getElementById('toCheck').innerHTML =
+      `<span class="check-danger">✗ ${reason}（需${needEnergy}笔能量）</span>`;
     document.getElementById('riskWarning').innerHTML = `
       <div class="warning-box">
         <strong>高危地址（${reason}）</strong><br>
@@ -513,7 +535,9 @@ function updateRiskUI(info){
     document.getElementById('payFree').style.opacity = '0.5';
     document.getElementById('payFree').style.pointerEvents = 'none';
   } else {
-    document.getElementById('toCheck').innerHTML = '<span class="check">✓ 有USDT</span>';
+    document.getElementById('toCheck').innerHTML =
+      '<span class="check">✓ 有USDT（1笔能量）</span>' +
+      '<span class="addr-stat">USDT <b>' + info.usdt.toFixed(2) + '</b></span>';
     document.getElementById('riskWarning').innerHTML = '';
     document.getElementById('payFree').style.opacity = '1';
     document.getElementById('payFree').style.pointerEvents = 'auto';
@@ -539,7 +563,9 @@ async function pasteAddr(type){
         document.getElementById('toCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
         return;
       }
-      document.getElementById('fromCheck').innerHTML = '<span class="check">✓ 检查通过</span>';
+      document.getElementById('fromCheck').innerHTML = '<span class="check">检查中...</span>';
+      const fromInfo = await checkAddress(text);
+      updateFromUI(fromInfo);
     }else{
       toAddr = text;
       document.getElementById('toBox').innerText = text;
@@ -573,7 +599,9 @@ async function focusInput(type){
         document.getElementById('toCheck').innerHTML = '<span class="check-danger">× 请输入不同地址</span>';
         return;
       }
-      document.getElementById('fromCheck').innerHTML = '<span class="check">✓ 检查通过</span>';
+      document.getElementById('fromCheck').innerHTML = '<span class="check">检查中...</span>';
+      const fromInfo = await checkAddress(text);
+      updateFromUI(fromInfo);
     }else{
       toAddr = text;
       document.getElementById('toBox').innerText = text;
@@ -830,7 +858,8 @@ async function checkBothAddrs(){
     return;
   }
   if(fromAddr && fromAddr.startsWith('T')){
-    document.getElementById('fromCheck').innerHTML = '<span class="check">✓ 检查通过</span>';
+    document.getElementById('fromCheck').innerHTML = '<span class="check">检查中...</span>';
+    checkAddress(fromAddr).then(updateFromUI);
   }
   if(toAddr && toAddr.startsWith('T')){
     document.getElementById('toCheck').innerHTML = '<span class="check">检查中...</span>';
